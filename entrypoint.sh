@@ -11,5 +11,5 @@ if [ ! -f "$HOME/.gitconfig" ]; then
     git config --global user.email "claude@localhost"
 fi
 
-exec /usr/local/bin/claude "${CLAUDE_ARGS[@]}"
+exec /usr/local/bin/claude "$@"
 
