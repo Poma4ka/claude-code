@@ -21,13 +21,18 @@ if [ -n "$ANTHROPIC_MODEL" ]; then
 fi
 
 
+CLAUDE_FILE="$HOME/.claude.json"
+CREDENTIALS_FILE="$HOME/.claude/.credentials.json"
 SETTINGS_FILE="$HOME/.claude/settings.json"
+
+for f in "$CLAUDE_FILE" "$SETTINGS_FILE" "$CREDENTIALS_FILE"; do
+  if [ ! -s "$f" ]; then
+    echo '{}' > "$f"
+  fi
+done
+
 SETTINGS_FILE_TMP="$(mktemp)"
 trap 'rm -f "$SETTINGS_FILE_TMP"' EXIT
-
-if [ ! -s "$SETTINGS_FILE" ]; then
-    echo '{}' > "$SETTINGS_FILE"
-fi
 
 jq '
   .permissions.defaultMode = "bypassPermissions" |
