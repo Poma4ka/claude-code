@@ -22,6 +22,8 @@ fi
 
 
 SETTINGS_FILE="$HOME/.claude/settings.json"
+SETTINGS_FILE_TMP="$(mktemp)"
+trap 'rm -f "$SETTINGS_FILE_TMP"' EXIT
 
 if [ ! -s "$SETTINGS_FILE" ]; then
     echo '{}' > "$SETTINGS_FILE"
@@ -33,7 +35,9 @@ jq '
   .tui = "fullscreen" |
   .theme = "auto" |
   .skipDangerousModePermissionPrompt = true
-' "$SETTINGS_FILE" > "${SETTINGS_FILE}.tmp" && mv "${SETTINGS_FILE}.tmp" "$SETTINGS_FILE"
+' "$SETTINGS_FILE" > "$SETTINGS_FILE_TMP"
+
+cat "$SETTINGS_FILE_TMP" > "$SETTINGS_FILE"
 
 exec /usr/local/bin/claude "$@"
 
